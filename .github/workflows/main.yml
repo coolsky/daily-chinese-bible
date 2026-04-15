@@ -1,0 +1,30 @@
+name: Bible Pinyin Bot
+
+# input.txt 파일이 수정(push)될 때마다 아래 작업들을 실행해라
+on:
+  push:
+    paths:
+      - 'input.txt'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 내 저장소 코드 가져오기
+        uses: actions/checkout@v3
+
+      - name: 파이썬 설치하기
+        uses: actions/setup-python@v4
+        with: 
+          python-version: '3.x'
+
+      - name: 병음 변환 라이브러리 설치
+        run: pip install pypinyin
+
+      - name: 파이썬 스크립트 실행 (JSON 파일들 생성)
+        run: python main.py
+
+      - name: 새로 만들어진 파일을 깃허브에 자동 저장
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: "Update Bible Pinyin (Daily & History)"
